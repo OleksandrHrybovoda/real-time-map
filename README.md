@@ -9,9 +9,9 @@ Built with **Angular 21 (zoneless, standalone, signals)**, **TypeScript strict**
 
 Dependency direction is **enforced by ESLint** (`@nx/enforce-module-boundaries`).
 
-- **`domain`** -> (time window, selection, FSM, buffer, validation), no DOM/HTTP/Angular.
-- **Leaflet lives behind `MapRendererPort`** -> the app never imports Leaflet directly.
-- **Smart/Dumb split is enforced** -> `ui` components are pure `input()`/`output()`, no service DI.
+- **`domain`:**: (time window, selection, FSM, buffer, validation), no DOM/HTTP/Angular.
+- **Leaflet lives behind `MapRendererPort`:**; the app never imports Leaflet directly.
+- **Smart/Dumb split is enforced:** `ui` components are pure `input()`/`output()`, no service DI.
 
 ---
 
