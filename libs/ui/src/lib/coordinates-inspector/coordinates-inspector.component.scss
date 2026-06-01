@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  inline-size: 100%;
+}
+
+.coordinates-inspector {
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-md);
+  background: #1e1e1e;
+  color: #e0e0e0;
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xl);
+    margin: 0;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 5rem;
+  }
+
+  &__label {
+    color: #a0a0a0;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__value {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__empty {
+    margin: 0;
+    color: #a0a0a0;
+    font-style: italic;
+  }
+}

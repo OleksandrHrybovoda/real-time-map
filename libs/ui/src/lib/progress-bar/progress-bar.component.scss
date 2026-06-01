@@ -1,0 +1,23 @@
+:host ::ng-deep .progress-bar {
+  --mat-slider-value-indicator-width: auto;
+  --mat-slider-value-indicator-container-transform: translateX(-50%);
+  --mat-slider-value-indicator-text-transform: none;
+  --mat-slider-value-indicator-border-radius: var(--radius-sm);
+  --mat-slider-value-indicator-padding: 0 var(--space-xs);
+  --mat-slider-value-indicator-caret-display: block;
+  
+  .mdc-slider__value-indicator {
+    inline-size: auto; block-size: auto; min-block-size: 1.75rem;
+  }
+
+  .mdc-slider__value-indicator-text {
+    inline-size: auto; white-space: nowrap;
+  }
+}
+
+.progress-bar.mat-mdc-slider {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin-inline: 0;
+}

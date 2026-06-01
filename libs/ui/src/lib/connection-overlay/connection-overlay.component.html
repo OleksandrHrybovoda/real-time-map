@@ -1,0 +1,17 @@
+@if (!isConnected()) {
+  <div class="connection-overlay" role="status" aria-live="polite">
+    @if (isReconnecting()) {
+      <mat-spinner diameter="40" />
+    }
+    <p class="connection-overlay__message">{{ message() }}</p>
+    @if (hasFailed()) {
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="reconnectRequested.emit()"
+      >
+        Reconnect
+      </button>
+    }
+  </div>
+}

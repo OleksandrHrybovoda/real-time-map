@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.control-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+
+  &__live {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+
+  &__live-dot {
+    inline-size: var(--space-xs);
+    block-size: var(--space-xs);
+    border-radius: 50%;
+    background: #888;
+  }
+
+  &__live--active.mat-mdc-button[disabled],
+  &__live--active.mat-mdc-button:disabled {
+    color: var(--color-beacon);
+    --mat-text-button-disabled-label-text-color: var(--color-beacon);
+  }
+}

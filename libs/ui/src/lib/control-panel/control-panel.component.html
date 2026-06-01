@@ -1,0 +1,25 @@
+<div class="control-panel">
+  <button
+    mat-icon-button
+    type="button"
+    class="control-panel__toggle"
+    [attr.aria-label]="isAdvancing() ? 'Pause' : 'Start'"
+    [attr.aria-pressed]="isAdvancing()"
+    (click)="onToggle()"
+  >
+    <mat-icon>{{ isAdvancing() ? 'pause' : 'play_arrow' }}</mat-icon>
+  </button>
+
+  <button
+    mat-button
+    type="button"
+    class="control-panel__live"
+    [class.control-panel__live--active]="isLive()"
+    [disabled]="isLive()"
+    aria-label="Go live"
+    (click)="goLiveRequested.emit()"
+  >
+    <span class="control-panel__live-dot" aria-hidden="true"></span>
+    LIVE
+  </button>
+</div>

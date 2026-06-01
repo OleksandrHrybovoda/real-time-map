@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  block-size: 100%;
+}
+
+.main-screen {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  block-size: 100dvh;
+  background: #121212;
+  overflow-x: clip;
+
+  &__map {
+    position: relative;
+    min-block-size: 0;
+  }
+
+  &__inspector {
+    border-block-start: 1px solid #333;
+  }
+
+  &__transport {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-md);
+    border-block-start: 1px solid #333;
+    background: #1e1e1e;
+  }
+
+    &__progress {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+}

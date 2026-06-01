@@ -1,0 +1,32 @@
+<div class="main-screen">
+  <div class="main-screen__map">
+    <lib-map-container />
+    <lib-connection-overlay
+      [status]="playbackFacade.connectionStatus()"
+      (reconnectRequested)="playbackFacade.reconnect()"
+    />
+  </div>
+
+  <div class="main-screen__inspector">
+    <lib-coordinates-inspector
+      [beacon]="playbackFacade.selectedBeacon()"
+    />
+  </div>
+
+  <div class="main-screen__transport">
+    <lib-control-panel
+      [mode]="playbackFacade.mode()"
+      (playRequested)="playbackFacade.play()"
+      (pauseRequested)="playbackFacade.pause()"
+      (goLiveRequested)="playbackFacade.goLive()"
+    />
+    <lib-progress-bar
+      class="main-screen__progress"
+      [position]="playbackFacade.playheadPosition()"
+      [windowStart]="playbackFacade.window().startTime"
+      [windowEnd]="playbackFacade.window().endTime"
+      [mode]="playbackFacade.mode()"
+      (scrub)="onScrub($event)"
+    />
+  </div>
+</div>

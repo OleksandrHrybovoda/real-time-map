@@ -1,0 +1,16 @@
+<mat-slider
+  class="progress-bar"
+  [min]="0"
+  [max]="sliderMax"
+  [step]="1"
+  [displayWith]="formatTooltip"
+  discrete
+>
+  <input
+    matSliderThumb
+    aria-label="Playback position over the last 12 hours"
+    [value]="sliderValue()"
+    (valueChange)="onValueChange($event)"
+    (dragEnd)="onDragEnd($event.value)"
+  />
+</mat-slider>

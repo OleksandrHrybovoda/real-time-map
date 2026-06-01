@@ -1,0 +1,42 @@
+@let b = beacon();
+
+<div
+  class="coordinates-inspector"
+  aria-label="Signal coordinates"
+  aria-live="polite"
+>
+  @if (b) {
+    <dl class="coordinates-inspector__grid">
+      <div class="coordinates-inspector__field">
+        <dt class="coordinates-inspector__label">Time</dt>
+        <dd class="coordinates-inspector__value">{{ time() }}</dd>
+      </div>
+      <div class="coordinates-inspector__field">
+        <dt class="coordinates-inspector__label">Frequency</dt>
+        <dd class="coordinates-inspector__value">
+          {{ b.frequencyMhz | number: '1.1-3' }} MHz
+        </dd>
+      </div>
+      <div class="coordinates-inspector__field">
+        <dt class="coordinates-inspector__label">Latitude</dt>
+        <dd class="coordinates-inspector__value">
+          {{ b.point.lat | number: '1.6-6' }}
+        </dd>
+      </div>
+      <div class="coordinates-inspector__field">
+        <dt class="coordinates-inspector__label">Longitude</dt>
+        <dd class="coordinates-inspector__value">
+          {{ b.point.lon | number: '1.6-6' }}
+        </dd>
+      </div>
+      <div class="coordinates-inspector__field">
+        <dt class="coordinates-inspector__label">Zone points</dt>
+        <dd class="coordinates-inspector__value">{{ b.zone.length }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p class="coordinates-inspector__empty">
+      No signal at this position. Scrub to a moment with data, or go Live.
+    </p>
+  }
+</div>
